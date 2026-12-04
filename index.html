@@ -1,34 +1,73 @@
-<!DOCTYPE html>
+Here is your file: index-v2 html
+This interactive webpage for B2 university ESL/ESP students includes all formal academic writing rules from your uploaded materials (Bailey Chapter 2.10 a–l, Birmingham City University Guide 1.20, French/Latin vs. Anglo-Saxon vocabulary pairs, hedging/caution, gender-biased language rules, and contraction exceptions), direct links to academic dictionaries and phrasebanks, a hidden-by-default Base Verb Word Bank with 5 distractors for Quiz 3, and five auto-grading interactive quiz modules with expanded accepted synonyms and a "Copy Result to Send to Teacher" button.
+Once you download and open index-v2.html in your browser, let me know if you'd like:
+• Step-by-step instructions to publish it online for free (via Netlify Drop or GitHub Pages) to share a link with your classes
+• Custom class/group names added to the student dropdown menu
+Скрыть код
+python
+import os
+
+os.makedirs("generated", exist_ok=True)
+
+html_content = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>B2 Academic Writing Style — Theory & Graded Quizzes</title>
+<title>B2 Academic Writing Style — Complete Theory & Auto-Graded Quizzes</title>
 <style>
   :root {
     --primary: #1e3a8a;
     --primary-light: #eff6ff;
     --accent: #2563eb;
     --success: #15803d;
+    --success-bg: #dcfce7;
     --error: #b91c1c;
+    --error-bg: #fee2e2;
     --text: #1f2937;
     --border: #cbd5e1;
     --bg: #f1f5f9;
   }
   * { box-sizing: border-box; }
-  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
-  header { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); color: #fff; padding: 1.8rem 1rem; text-align: center; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #fff;
+    padding: 1.8rem 1rem;
+    text-align: center;
+  }
   header h1 { margin: 0 0 0.4rem; font-size: 1.75rem; }
   header p { margin: 0; opacity: 0.92; font-size: 0.98rem; }
   .container { max-width: 980px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
-  .student-bar { display: flex; gap: 0.8rem; flex-wrap: wrap; background: #fff; padding: 1rem; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1.2rem; }
-  .student-bar input, .student-bar select { flex: 1; min-width: 200px; padding: 0.65rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
+  .student-bar {
+    display: flex; gap: 0.8rem; flex-wrap: wrap;
+    background: #fff; padding: 1rem; border-radius: 10px;
+    border: 1px solid var(--border); margin-bottom: 1.2rem;
+  }
+  .student-bar input, .student-bar select {
+    flex: 1; min-width: 200px; padding: 0.65rem;
+    border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem;
+  }
   .tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
-  .tab-btn { flex: 1; min-width: 145px; padding: 0.75rem 0.6rem; border: 2px solid var(--primary); background: #fff; color: var(--primary); font-weight: 600; font-size: 0.86rem; border-radius: 8px; cursor: pointer; text-align: center; }
+  .tab-btn {
+    flex: 1; min-width: 145px; padding: 0.75rem 0.6rem;
+    border: 2px solid var(--primary); background: #fff; color: var(--primary);
+    font-weight: 600; font-size: 0.86rem; border-radius: 8px;
+    cursor: pointer; text-align: center;
+  }
   .tab-btn.active, .tab-btn:hover { background: var(--primary); color: #fff; }
   .tab-content { display: none; }
   .tab-content.active { display: block; }
-  .card { background: #fff; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.4rem; border: 1px solid var(--border); }
+  .card {
+    background: #fff; border-radius: 10px; padding: 1.5rem;
+    margin-bottom: 1.4rem; border: 1px solid var(--border);
+  }
   h2 { color: var(--primary); margin-top: 0; font-size: 1.35rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; }
   h3 { color: var(--accent); margin: 1.1rem 0 0.4rem; font-size: 1.08rem; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
@@ -38,40 +77,83 @@
   .box-info { background: var(--primary-light); border-left: 4px solid var(--accent); padding: 1rem; border-radius: 6px; margin-bottom: 1rem; }
   .rule-list { padding-left: 1.2rem; }
   .rule-list li { margin-bottom: 0.65rem; }
-  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.55rem; margin-top: 0.8rem; }
-  .vocab-item { background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.45rem 0.75rem; border-radius: 6px; font-size: 0.9rem; }
-  .wordbank-box { display: none; background: #fffbeb; border: 1px solid #f59e0b; padding: 1rem; border-radius: 8px; margin-top: 0.8rem; }
-  .wordbank-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem; }
-  .wb-tag { background: #fef3c7; border: 1px solid #d97706; color: #92400e; padding: 0.25rem 0.65rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem; }
-  .dict-links a { display: inline-block; margin: 0.25rem 0.5rem 0.25rem 0; padding: 0.35rem 0.75rem; background: #fff; border: 1px solid var(--accent); color: var(--accent); border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem; }
+  .vocab-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.6rem; margin-top: 0.8rem;
+  }
+  .vocab-item {
+    background: #f8fafc; border: 1px solid #e2e8f0; padding: 0.5rem 0.75rem;
+    border-radius: 6px; font-size: 0.92rem;
+  }
+  .wordbank-box {
+    display: none; background: #fffbeb; border: 1px solid #f59e0b;
+    padding: 1rem; border-radius: 8px; margin-top: 0.8rem;
+  }
+  .wordbank-tags {
+    display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.6rem;
+  }
+  .wb-tag {
+    background: #fef3c7; border: 1px solid #d97706; color: #92400e;
+    padding: 0.25rem 0.65rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem;
+  }
+  .dict-links a {
+    display: inline-block; margin: 0.25rem 0.5rem 0.25rem 0;
+    padding: 0.35rem 0.75rem; background: #fff; border: 1px solid var(--accent);
+    color: var(--accent); border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.88rem;
+  }
   .dict-links a:hover { background: var(--accent); color: #fff; }
   .q-block { border-bottom: 1px solid #e2e8f0; padding: 1.15rem 0; }
   .q-block:last-child { border-bottom: none; }
-  .q-type-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; background: #e0e7ff; color: var(--primary); padding: 0.15rem 0.55rem; border-radius: 4px; margin-bottom: 0.4rem; }
+  .q-type-badge {
+    display: inline-block; font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; background: #e0e7ff; color: var(--primary);
+    padding: 0.15rem 0.55rem; border-radius: 4px; margin-bottom: 0.4rem;
+  }
   .q-title { font-weight: 600; margin-bottom: 0.6rem; }
-  .opt-label { display: block; padding: 0.5rem 0.75rem; margin: 0.3rem 0; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; }
+  .opt-label {
+    display: block; padding: 0.5rem 0.75rem; margin: 0.3rem 0;
+    border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer;
+  }
   .opt-label:hover { background: #f8fafc; }
-  .gap-input { padding: 0.5rem 0.7rem; border: 2px solid #94a3b8; border-radius: 6px; font-size: 0.95rem; width: 260px; max-width: 100%; }
-  .match-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.45rem 0; border-bottom: 1px dashed #e2e8f0; }
-  .match-row select { padding: 0.45rem; border-radius: 6px; border: 1px solid #94a3b8; min-width: 210px; }
-  .btn { background: var(--accent); color: #fff; border: none; padding: 0.8rem 1.4rem; font-size: 0.98rem; font-weight: 600; border-radius: 8px; cursor: pointer; margin-top: 1rem; }
-  .btn:hover:not(:disabled) { background: var(--primary); }
-  .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+  .gap-input {
+    padding: 0.5rem 0.7rem; border: 2px solid #94a3b8; border-radius: 6px;
+    font-size: 0.95rem; width: 240px; max-width: 100%;
+  }
+  .match-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.8rem; padding: 0.45rem 0; border-bottom: 1px dashed #e2e8f0;
+  }
+  .match-row select { padding: 0.45rem; border-radius: 6px; border: 1px solid #94a3b8; min-width: 190px; }
+  .feedback {
+    margin-top: 0.6rem; padding: 0.65rem 0.85rem; border-radius: 6px;
+    font-size: 0.9rem; display: none;
+  }
+  .feedback.correct { display: block; background: var(--success-bg); color: var(--success); border: 1px solid #86efac; }
+  .feedback.incorrect { display: block; background: var(--error-bg); color: var(--error); border: 1px solid #fca5a5; }
+  .btn {
+    background: var(--accent); color: #fff; border: none; padding: 0.8rem 1.4rem;
+    font-size: 0.98rem; font-weight: 600; border-radius: 8px; cursor: pointer; margin-top: 1rem;
+  }
+  .btn:hover { background: var(--primary); }
+  .btn-gray { background: #475569; margin-left: 0.5rem; }
   .btn-amber { background: #d97706; margin-top: 0.4rem; padding: 0.55rem 1rem; font-size: 0.9rem; }
-  .attempt-badge { display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 0.3rem 0.75rem; border-radius: 6px; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.8rem; }
-  .score-box { display: none; margin-top: 1.2rem; padding: 1.1rem; border-radius: 8px; background: var(--primary-light); border: 2px solid var(--accent); font-weight: 600; color: var(--primary); }
+  .btn-amber:hover { background: #b45309; }
+  .score-box {
+    display: none; margin-top: 1.2rem; padding: 1.1rem; border-radius: 8px;
+    background: var(--primary-light); border: 2px solid var(--accent); font-weight: 600;
+  }
 </style>
 </head>
 <body>
 
 <header>
   <h1>Academic Writing Style (B2 University Level)</h1>
-  <p>Complete Formal Language Rules, Reference Dictionaries &amp; Graded Practice System (Max 3 Attempts per Quiz)</p>
+  <p>Complete Formal Language Rules, Reference Dictionaries &amp; Auto-Graded Practice System</p>
 </header>
 
 <div class="container">
   <div class="student-bar">
-    <input type="text" id="studentName" placeholder="Enter Student ID / Nickname (e.g., Group101-05)..." />
+    <input type="text" id="studentName" placeholder="Student Full Name (e.g., Ivan Petrov)..." />
     <select id="studentGroup">
       <option value="B2 Group 101">Class: B2 Group 101</option>
       <option value="B2 Group 102">Class: B2 Group 102</option>
@@ -89,49 +171,70 @@
     <button type="button" class="tab-btn" data-tab="q5">6. Rewriting &amp; Ranking</button>
   </div>
 
+  <!-- TAB 1: ALL THEORY & FORMAL LANGUAGE RULES -->
   <div id="theory" class="tab-content active">
     <div class="card">
       <h2>Part 1: Core Purpose &amp; Text Comparison (Bailey 1.1 vs. 1.2)</h2>
-      <p>Academic writing aims to be <strong>clear, concise, accurate, impersonal, and objective</strong>. Your goal is clear expression of ideas using appropriate formal vocabulary—not a string of overly long dictionary words.</p>
+      <p>Academic writing aims to be <strong>clear, concise, accurate, impersonal, and objective</strong>. Your goal is clear expression of ideas using appropriate formal vocabulary—not a string of overly long, inappropriate dictionary words (shorter words are often better if they are more accurate).</p>
       <div class="grid-2">
         <div class="box-bad">
           <h3>Poor Academic Style (Bailey 1.1)</h3>
-          <p><em>"How to make people work harder is a topic that lots of people have written about in the last few years. There are lots of different theories etc and I think some of them are ok. When we think about this we should remember the old Chinese proverb, that you can lead a horse to water but you can't make it drink. So how do we increase production? It's quite a complex subject but I'll just talk about a couple of ideas."</em></p>
+          <p><em>"How to make people work harder is a topic that lots of people have written about in the last few years. There are lots of different theories etc and I think some of them are ok. When we think about this we should remember the old Chinese proverb, that you can lead a horse to water but you can’t make it drink. So how do we increase production? It’s quite a complex subject but I’ll just talk about a couple of ideas."</em></p>
         </div>
         <div class="box-good">
           <h3>Appropriate Academic Style (Bailey 1.2)</h3>
-          <p><em>"Motivation has been the subject of numerous studies during recent decades, but this essay will focus on Maslow's hierarchy of needs theory (1943) and Herzberg's two-factor theory (1966). Their contemporary relevance to the need to motivate employees effectively will be examined critically, given that this can be considered crucial to a firm's survival in the current economic climate."</em></p>
+          <p><em>"Motivation has been the subject of numerous studies during recent decades, but this essay will focus on Maslow’s hierarchy of needs theory (1943) and Herzberg’s two-factor theory (1966). Their contemporary relevance to the need to motivate employees effectively will be examined critically, given that this can be considered crucial to a firm’s survival in the current economic climate."</em></p>
         </div>
       </div>
     </div>
 
     <div class="card">
       <h2>Part 2: Complete Guidelines for Formal Academic Language</h2>
+
       <h3>A. Vocabulary &amp; Word Choice (Bailey a, b, h, l &amp; BCU 1.20)</h3>
       <ul class="rule-list">
-        <li><strong>No colloquialisms, idioms, slang, or proverbs:</strong> Avoid <em>kids, boss, sack, cook the books, ok, cool, a bit, sort of, waffle</em>, or quoting proverbs. Use formal equivalents: <em>children, manager, dismiss, falsify accounts, acceptable, somewhat</em>.</li>
+        <li><strong>No colloquialisms, idioms, slang, or proverbs:</strong> Avoid <em>kids, boss, sack, cook the books, ok, cool, a bit, sort of, waffle</em>, or quoting proverbs (e.g., <em>"you can lead a horse to water..."</em>). Use standard formal equivalents: <em>children, manager, dismiss, falsify accounts, acceptable, somewhat</em>.</li>
         <li><strong>Use exact, accurate vocabulary:</strong> Distinguish between terms with specific academic meanings (e.g., <em>currency</em> vs. <em>money</em>; <em>governance</em> vs. <em>government</em>).</li>
-        <li><strong>Avoid two-word (phrasal) verbs:</strong> Prefer single-word Latin/French equivalents: <em>go on &rarr; continue</em>; <em>bring up &rarr; raise</em>; <em>look into &rarr; investigate</em>; <em>get rid of &rarr; eliminate</em>; <em>cut down &rarr; reduce</em>; <em>set up &rarr; establish</em>; <em>put off &rarr; postpone</em>; <em>go up and down &rarr; fluctuate</em>; <em>put up with &rarr; tolerate</em>.</li>
-        <li><strong>Replace vague fillers:</strong> <em>like &rarr; such as / for instance</em>; <em>thing/stuff &rarr; factor, issue, topic, device, material</em>; <em>lots of &rarr; a significant number of / numerous</em>; <em>get better/worse &rarr; improve/deteriorate</em>.</li>
+        <li><strong>Avoid two-word (phrasal) verbs:</strong> Prefer single-word Latin/French equivalents where suitable: <em>go on &rarr; continue</em>; <em>bring up &rarr; raise</em>; <em>look into &rarr; investigate</em>; <em>get rid of &rarr; eliminate</em>; <em>cut down &rarr; reduce</em>; <em>set up &rarr; establish</em>; <em>put off &rarr; postpone</em>; <em>go up and down &rarr; fluctuate</em>; <em>put up with &rarr; tolerate</em>.</li>
+        <li><strong>Replace common vague fillers:</strong>
+          <ul>
+            <li><em>like</em> (for examples) &rarr; use <em>such as</em> or <em>for instance</em></li>
+            <li><em>thing / something / nothing / stuff</em> &rarr; use <em>factor, issue, topic, device, material</em></li>
+            <li><em>lots of / a lot of</em> &rarr; use <em>a significant/considerable number of</em> or <em>numerous</em></li>
+            <li><em>little / big</em> &rarr; use <em>small / large / substantial</em></li>
+            <li><em>get better / get worse</em> &rarr; use <em>improve / deteriorate</em></li>
+            <li><em>good / bad / nice / super</em> &rarr; use <em>positive / negative / encouraging / excellent</em></li>
+          </ul>
+        </li>
       </ul>
 
       <h3>B. Grammar, Contractions &amp; Impersonal Register (Bailey f, g &amp; BCU 1.20)</h3>
       <ul class="rule-list">
-                <li><strong>Avoid personal pronouns &amp; emotive adverbs:</strong> Avoid <em>I, my, we, you</em> and attitude adverbs (<em>luckily, remarkably, surprisingly, sadly, unfortunately</em>).</li>
-        <li><strong>Balance active and passive voice:</strong> Use passive voice to stay impersonal (<em>"It is widely agreed that..."</em>), or active voice when citing sources (<em>"Manners (1995) claims that..."</em>).</li>
-        <li><strong>Avoid gender-biased language:</strong> Make generic subjects plural and use <em>they</em> (<em>"doctors... they"</em>) instead of generic <em>he</em> or clunky <em>he/she</em>.</li>
+        <li><strong>Do not use contractions:</strong> Always write full forms (<em>do not, cannot, it is, he would, were not</em> instead of <em>don't, can't, it's, he'd, weren't</em>). <strong>Exception:</strong> Keep contractions intact if they appear inside a direct quotation.</li>
+        <li><strong>Avoid personal pronouns &amp; emotive adverbs:</strong> Avoid <em>I, my, we, you</em> (unless writing an explicitly reflective assignment) and personal attitude adverbs (<em>luckily, remarkably, surprisingly, sadly, unfortunately</em>).</li>
+        <li><strong>Balance active and passive voice:</strong> Use passive voice to stay impersonal (<em>"It is widely agreed that..."</em>, <em>"The theory can be applied..."</em>), or active voice when citing sources (<em>"Manners (1995) claims that..."</em>). Do not overuse passive voice.</li>
+        <li><strong>Avoid gender-biased language:</strong> Do not refer to a generic professional (e.g., <em>"the doctor"</em>) as <em>he</em>. Make the subject plural and use <em>they</em> (<em>"doctors... they"</em>), avoiding clunky <em>he/she</em> or <em>himself/herself</em> unless referring to a specific individual.</li>
       </ul>
 
-      <h3>C. Precision, Hedging &amp; Structure (Bailey c, d, i, j, k &amp; BCU 1.20)</h3>
+      <h3>C. Precision, Hedging (Caution) &amp; Evidence (Bailey c, d &amp; BCU 1.20)</h3>
       <ul class="rule-list">
-        <li><strong>Be precise with facts, dates, and numbers:</strong> Avoid <em>a few years ago, about a hundred</em>; give exact decades/dates or use <em>approximately</em>.</li>
-        <li><strong>Use hedging / tentative language:</strong> Soften overgeneralisations with modal verbs (<em>may, might, could</em>), qualifiers (<em>some, several, many</em>), and cautious verbs (<em>tends to, suggests that</em>).</li>
-        <li><strong>Avoid direct questions &amp; incomplete lists:</strong> Convert questions into statements; never end lists with <em>etc.</em> or <em>and so on</em> (use <em>and</em> before the final item).</li>
+        <li><strong>Be precise with facts, dates, and numbers:</strong> Avoid vague time/number phrases (<em>a few years ago, hundreds of years ago, about a hundred</em>). Give exact dates/decades, or use <em>approximately</em> instead of <em>about</em>.</li>
+        <li><strong>Use hedging / tentative language:</strong> Avoid absolute overgeneralisations (e.g., <em>"Unemployment causes crime"</em> or <em>"Everyone shops online"</em>). Soften statements with modal verbs (<em>may, might, could, would</em>), qualifying determiners (<em>some, several, a minority of, many</em>), and cautious verbs/phrases (<em>tends to cause, It is widely believed that..., Evidence suggests that...</em>).</li>
+        <li><strong>Support claims with evidence:</strong> Back up arguments consistently using referenced academic sources.</li>
+      </ul>
+
+      <h3>D. Structure, Lists &amp; Punctuation (Bailey i, j, k &amp; BCU 1.20)</h3>
+      <ul class="rule-list">
+        <li><strong>Avoid direct questions:</strong> Convert rhetorical or direct questions (<em>"What were the reasons for...?"</em>) into declarative statements (<em>"There were four main reasons for..."</em>).</li>
+        <li><strong>Complete lists properly:</strong> Never end lists with <em>etc.</em> or <em>and so on</em>. Insert <em>and</em> before the final specific item.</li>
+        <li><strong>Use signposting instead of numbered sections (in essays):</strong> Except in formal reports and long dissertations, avoid numbering paragraphs/sections; use linking expressions (e.g., <em>"Turning to the question of taxation..."</em>).</li>
+        <li><strong>Punctuation &amp; mechanics:</strong> Write in complete sentences organized into clear paragraphs. Avoid exclamation marks (<em>!</em>), dashes, overuse of brackets, and texting abbreviations.</li>
       </ul>
     </div>
 
     <div class="card">
       <h2>Part 3: French/Latin (Formal) vs. Anglo-Saxon (Informal) Vocabulary</h2>
+      <p>Formal academic vocabulary frequently relies on single words of <strong>French or Latin origin</strong> rather than shorter Anglo-Saxon words or multi-word phrases:</p>
       <div class="vocab-grid">
         <div class="vocab-item">seem &rarr; <strong>appear</strong></div>
         <div class="vocab-item">climb &rarr; <strong>ascend</strong></div>
@@ -139,9 +242,9 @@
         <div class="vocab-item">stop &rarr; <strong>cease</strong></div>
         <div class="vocab-item">start &rarr; <strong>commence</strong></div>
         <div class="vocab-item">use &rarr; <strong>consume</strong></div>
-        <div class="vocab-item">go down &rarr; <strong>decrease</strong></div>
+        <div class="vocab-item">shorten / go down &rarr; <strong>decrease</strong></div>
         <div class="vocab-item">show &rarr; <strong>demonstrate</strong></div>
-        <div class="vocab-item">leave &rarr; <strong>depart</strong></div>
+        <div class="vocab-item">go / leave &rarr; <strong>depart</strong></div>
         <div class="vocab-item">want &rarr; <strong>desire</strong></div>
         <div class="vocab-item">ask &rarr; <strong>enquire</strong></div>
         <div class="vocab-item">end &rarr; <strong>terminate</strong></div>
@@ -161,95 +264,773 @@
         <div class="vocab-item">again and again &rarr; <strong>repeatedly</strong></div>
         <div class="vocab-item">next &rarr; <strong>subsequently</strong></div>
         <div class="vocab-item">so &rarr; <strong>therefore</strong></div>
+        <div class="vocab-item">understanding &rarr; <strong>comprehension</strong></div>
         <div class="vocab-item">lack &rarr; <strong>deficiency</strong></div>
         <div class="vocab-item">chance &rarr; <strong>opportunity</strong></div>
+        <div class="vocab-item">sweat &rarr; <strong>perspiration</strong></div>
+        <div class="vocab-item">house &rarr; <strong>residence</strong></div>
+        <div class="vocab-item">sight &rarr; <strong>vision</strong></div>
+        <div class="vocab-item">friendly &rarr; <strong>amiable</strong></div>
+        <div class="vocab-item">whole &rarr; <strong>complete</strong></div>
+        <div class="vocab-item">lively &rarr; <strong>energetic</strong></div>
+        <div class="vocab-item">lucky &rarr; <strong>fortunate</strong></div>
+        <div class="vocab-item">childish &rarr; <strong>immature</strong></div>
+        <div class="vocab-item">wrong &rarr; <strong>incorrect</strong></div>
+        <div class="vocab-item">worse &rarr; <strong>inferior</strong></div>
+        <div class="vocab-item">cheap &rarr; <strong>inexpensive</strong></div>
+        <div class="vocab-item">dim &rarr; <strong>obscure</strong></div>
+        <div class="vocab-item">mad &rarr; <strong>insane</strong></div>
+        <div class="vocab-item">laid back &rarr; <strong>relaxed</strong></div>
+        <div class="vocab-item">in charge &rarr; <strong>responsible</strong></div>
         <div class="vocab-item">enough &rarr; <strong>sufficient</strong></div>
+        <div class="vocab-item">better &rarr; <strong>superior</strong></div>
         <div class="vocab-item">clear &rarr; <strong>transparent</strong></div>
+        <div class="vocab-item">empty &rarr; <strong>vacant</strong></div>
       </div>
 
       <h3>Part 4: Recommended Academic Dictionaries &amp; Phrasebanks</h3>
+      <p>Use these academic reference tools to verify register, collocations, and formal verb equivalents:</p>
       <div class="dict-links">
-        <a href="https://manchester.ac.uk" target="_blank">Manchester Academic Phrasebank</a>
-        <a href="https://wordreference.com" target="_blank">WordReference English Synonyms</a>
-        <a href="https://ldoceonline.com" target="_blank">Longman Dictionary</a>
-        <a href="https://thesaurus.com" target="_blank">Thesaurus.com</a>
+        <a href="https://www.phrasebank.manchester.ac.uk/" target="_blank" rel="noopener">Manchester Academic Phrasebank</a>
+        <a href="https://www.wordreference.com/synonyms/" target="_blank" rel="noopener">WordReference English Synonyms</a>
+        <a href="https://www.ldoceonline.com/" target="_blank" rel="noopener">Longman Dictionary (Academic Labels)</a>
+        <a href="https://www.thesaurus.com/" target="_blank" rel="noopener">Thesaurus.com (Worksheet Reference)</a>
       </div>
     </div>
   </div>
 
-  <!-- QUIZ 1 -->
+  <!-- TAB 2: QUIZ 1 -->
   <div id="q1" class="tab-content">
     <div class="card">
       <h2>Quiz 1: Academic Style Rules &amp; Identifying Informal Expressions</h2>
-      <div class="attempt-badge" id="att-q1">Attempts remaining: 3 of 3</div>
-
-      <div class="q-block">
-        <span class="q-type-badge">Multiple Choice</span>
-        <div class="q-title">1. Which sentence follows academic style rules regarding contractions?</div>
-        <label class="opt-label"><input type="radio" name="q1_1" value="a"> Researchers don't always agree on the methodology.</label>
-        <label class="opt-label"><input type="radio" name="q1_1" value="b"> Smith (2020, p. 14) argues that "current models can't predict sudden market shocks."</label>
-        <label class="opt-label"><input type="radio" name="q1_1" value="c"> It's widely believed that inflation affects consumer confidence.</label>
-      </div>
-
-      <div class="q-block">
-        <span class="q-type-badge">Multiple Choice</span>
-        <div class="q-title">2. How should an academic writer avoid gender-biased language when referring to a generic professional?</div>
-        <label class="opt-label"><input type="radio" name="q1_2" value="a"> Always use "he" as the default pronoun.</label>
-        <label class="opt-label"><input type="radio" name="q1_2" value="b"> Make the subject plural and use "they" (e.g., "engineers... they").</label>
-        <label class="opt-label"><input type="radio" name="q1_2" value="c"> Repeat "he or she" in every clause.</label>
-      </div>
-
-      <div class="q-block">
-        <span class="q-type-badge">Multiple Choice</span>
-        <div class="q-title">3. Which list ending is appropriate in formal academic prose?</div>
-        <label class="opt-label"><input type="radio" name="q1_3" value="a"> ...such as wind, solar, hydro, etc.</label>
-        <label class="opt-label"><input type="radio" name="q1_3" value="b"> ...such as wind, solar, hydro, and so on.</label>
-        <label class="opt-label"><input type="radio" name="q1_3" value="c"> ...such as wind, solar, and hydroelectric power.</label>
-      </div>
-
-      <div class="q-block">
-        <span class="q-type-badge">Multiple Choice</span>
-        <div class="q-title">4. Identify the informal item in: <em>"Unfortunately, the company decided to sack fifty employees."</em></div>
-        <label class="opt-label"><input type="radio" name="q1_4" value="a"> Both "Unfortunately" (emotive adverb) and "sack" (colloquialism).</label>
-        <label class="opt-label"><input type="radio" name="q1_4" value="b"> Only the word "employees".</label>
-        <label class="opt-label"><input type="radio" name="q1_4" value="c"> The sentence is completely formal.</label>
-      </div>
-
-      <div class="q-block">
-        <span class="q-type-badge">Multiple Choice</span>
-        <div class="q-title">5. How should direct questions in an essay introduction be rewritten?</div>
-        <label class="opt-label"><input type="radio" name="q1_5" value="a"> Leave them as rhetorical questions with exclamation marks.</label>
-        <label class="opt-label"><input type="radio" name="q1_5" value="b"> Convert them into indirect declarative statements.</label>
-        <label class="opt-label"><input type="radio" name="q1_5" value="c"> Address the reader directly using "you".</label>
-      </div>
-
-      <div class="q-block">
-        <span class="q-type-badge">Multiple Choice</span>
-        <div class="q-title">6. Which replacement fixes the vague filler in: <em>"There are lots of things that influence productivity"</em>?</div>
-        <label class="opt-label"><input type="radio" name="q1_6" value="a"> Numerous factors influence productivity.</label>
-        <label class="opt-label"><input type="radio" name="q1_6" value="b"> A lot of stuff influences productivity.</label>
-        <label class="opt-label"><input type="radio" name="q1_6" value="c"> Pretty many things influence productivity.</label>
-      </div>
-
-      <button type="button" class="btn" id="btn-q1" onclick="gradeQuiz('q1')">Submit Quiz 1</button>
-      <div class="score-box" id="score-q1"></div>
+      <div id="q1-body"></div>
+      <button type="button" class="btn" onclick="gradeModule('q1')">Grade Quiz 1</button>
+      <button type="button" class="btn btn-gray" onclick="resetModule('q1')">Reset</button>
+      <div id="q1-score" class="score-box"></div>
     </div>
   </div>
 
-  <!-- QUIZ 2 -->
+  <!-- TAB 3: QUIZ 2 -->
   <div id="q2" class="tab-content">
     <div class="card">
       <h2>Quiz 2: Formal (French/Latin) vs. Informal (Anglo-Saxon) Vocabulary</h2>
-      <div class="attempt-badge" id="att-q2">Attempts remaining: 3 of 3</div>
+      <div id="q2-body"></div>
+      <button type="button" class="btn" onclick="gradeModule('q2')">Grade Quiz 2</button>
+      <button type="button" class="btn btn-gray" onclick="resetModule('q2')">Reset</button>
+      <div id="q2-score" class="score-box"></div>
+    </div>
+  </div>
 
-      <div class="q-block">
-        <span class="q-type-badge">Matching</span>
-        <div class="q-title">Match each informal expression (1–4) with its formal Latin/French equivalent:</div>
-        <div class="match-row"><span>1. at first</span>
-          <select id="q2_1"><option value="">-- Select --</option><option value="initially">initially</option><option value="intermittently">intermittently</option><option value="subsequently">subsequently</option><option value="principally">principally</option></select>
+  <!-- TAB 4: QUIZ 3 -->
+  <div id="q3" class="tab-content">
+    <div class="card">
+      <h2>Quiz 3: Replacing Phrasal Verbs with Single Academic Verbs</h2>
+      <div class="box-info">
+        <strong>Instructions:</strong> Replace each phrasal verb in brackets with an appropriate single-word formal academic verb. <strong>Remember to conjugate the verb into the correct tense/form</strong> (e.g., <em>-ing</em>, past participle, or infinitive).
+        <div class="dict-links" style="margin-top:0.5rem;">
+          <a href="https://www.wordreference.com/synonyms/" target="_blank" rel="noopener">Open WordReference Synonyms</a>
+          <a href="https://www.phrasebank.manchester.ac.uk/" target="_blank" rel="noopener">Open Academic Phrasebank</a>
+          <a href="https://www.thesaurus.com/" target="_blank" rel="noopener">Open Thesaurus.com</a>
         </div>
-        <div class="match-row"><span>2. off and on</span>
-          <select id="q2_2"><option value="">-- Select --</option><option value="initially">initially</option><option value="intermittently">intermittently</option><option value="subsequently">subsequently</option><option value="principally">principally</option></select>
+        <button type="button" class="btn btn-amber" onclick="toggleWordBank()">Show / Hide Base Verb Word Bank (with Distractors)</button>
+        <div id="q3-wordbank" class="wordbank-box">
+          <strong>Base Forms (22 verbs — includes 5 distractors; conjugate to fit grammar!):</strong>
+          <div class="wordbank-tags">
+            <span class="wb-tag">allocate</span>
+            <span class="wb-tag">conduct</span>
+            <span class="wb-tag">consider</span>
+            <span class="wb-tag">constitute</span>
+            <span class="wb-tag">decrease</span>
+            <span class="wb-tag">determine</span>
+            <span class="wb-tag">develop</span>
+            <span class="wb-tag">eliminate</span>
+            <span class="wb-tag">encounter</span>
+            <span class="wb-tag">establish</span>
+            <span class="wb-tag">fluctuate</span>
+            <span class="wb-tag">illustrate</span>
+            <span class="wb-tag">implement</span>
+            <span class="wb-tag">investigate</span>
+            <span class="wb-tag">maintain</span>
+            <span class="wb-tag">postpone</span>
+            <span class="wb-tag">propose</span>
+            <span class="wb-tag">raise</span>
+            <span class="wb-tag">reach</span>
+            <span class="wb-tag">reject</span>
+            <span class="wb-tag">tolerate</span>
+            <span class="wb-tag">verify</span>
+          </div>
         </div>
-        <div class="match-row"><span>3. next / later</span>
+      </div>
+      <div id="q3-body"></div>
+      <button type="button" class="btn" onclick="gradeModule('q3')">Grade Quiz 3</button>
+      <button type="button" class="btn btn-gray" onclick="resetModule('q3')">Reset</button>
+      <div id="q3-score" class="score-box"></div>
+    </div>
+  </div>
 
+  <!-- TAB 5: QUIZ 4 -->
+  <div id="q4" class="tab-content">
+    <div class="card">
+      <h2>Quiz 4: Contractions, Impersonal Style, Precision &amp; Hedging</h2>
+      <div id="q4-body"></div>
+      <button type="button" class="btn" onclick="gradeModule('q4')">Grade Quiz 4</button>
+      <button type="button" class="btn btn-gray" onclick="resetModule('q4')">Reset</button>
+      <div id="q4-score" class="score-box"></div>
+    </div>
+  </div>
+
+  <!-- TAB 6: QUIZ 5 -->
+  <div id="q5" class="tab-content">
+    <div class="card">
+      <h2>Quiz 5: Sentence Rewriting &amp; Degree of Formality</h2>
+      <div id="q5-body"></div>
+      <button type="button" class="btn" onclick="gradeModule('q5')">Grade Quiz 5</button>
+      <button type="button" class="btn btn-gray" onclick="resetModule('q5')">Reset</button>
+      <div id="q5-score" class="score-box"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const quizBank = {
+  q1: [
+    {
+      type: "tf",
+      q: "1. True or False: In academic writing, you should always choose the longest, most complex word in the dictionary to impress your tutor.",
+      options: ["True", "False"],
+      answer: 1,
+      exp: "False. Clear expression impresses tutors—not a string of long, inappropriate words; shorter words are often better if they are more precise."
+    },
+    {
+      type: "tf",
+      q: "2. True or False: Contractions (such as 'doesn't' or 'it's') must be expanded to full forms even when they appear inside a direct quotation.",
+      options: ["True", "False"],
+      answer: 1,
+      exp: "False. Contractions should be avoided in your own prose, UNLESS you are directly quoting someone."
+    },
+    {
+      type: "tf",
+      q: "3. True or False: To avoid gender-biased language when referring to a general profession (e.g., 'the doctor'), it is best to make the subject plural and use 'they'.",
+      options: ["True", "False"],
+      answer: 0,
+      exp: "True. Instead of 'he' or 'he/she', pluralize the noun ('doctors') and use 'they'."
+    },
+    {
+      type: "multi",
+      q: "4. Choose ALL informal expressions in this sentence: 'Significantly, even at this late date, Lautrec was considered a bit conservative by his peers.'",
+      options: ["Significantly", "even at this late date", "a bit", "by his peers"],
+      answers: [2],
+      exp: "'a bit' is informal/vague (use 'somewhat'). 'Significantly' is an acceptable academic linking adverb here."
+    },
+    {
+      type: "multi",
+      q: "5. Choose ALL informal expressions in this sentence: 'Therefore after six months the dieter is behaving according to all twenty-six goals and she has achieved a big reduction in sugar intake.'",
+      options: ["Therefore", "behaving", "big", "sugar intake"],
+      answers: [2],
+      exp: "'big' is simplistic/informal (use 'substantial', 'considerable', or 'large')."
+    },
+    {
+      type: "multi",
+      q: "6. Choose ALL informal or vague words in this sentence: 'Modern houses have so many labour-saving things that it is difficult for the person at home to have adequate exercise.'",
+      options: ["so many", "labour-saving", "things", "adequate"],
+      answers: [0, 2],
+      exp: "'so many' (use 'numerous') and 'things' (use 'devices' or 'appliances') are too informal/vague."
+    },
+    {
+      type: "multi",
+      q: "7. Choose ALL informal expressions in this sentence: 'Unfortunately, since there are so many possible explanations, the correct one is most difficult to find out.'",
+      options: ["Unfortunately", "so many", "possible explanations", "find out"],
+      answers: [0, 1, 3],
+      exp: "Avoid attitude adverbs ('Unfortunately'), vague quantifiers ('so many' -> 'numerous'), and phrasal verbs ('find out' -> 'determine/identify')."
+    },
+    {
+      type: "multi",
+      q: "8. Choose ALL informal expressions in this sentence: 'Simply making the effort to reclaim this wasted stuff for fertilizer would have a positive effect on greenhouse releases.'",
+      options: ["Simply", "reclaim", "stuff", "positive effect"],
+      answers: [2],
+      exp: "'stuff' is colloquial/vague (replace with 'material' or 'waste')."
+    }
+  ],
+
+  q2: [
+    {
+      type: "match",
+      q: "1. Match the informal Anglo-Saxon verbs with their formal French/Latin equivalents:",
+      pairs: [
+        { left: "seem", right: "appear", choices: ["appear", "commence", "cease", "obtain", "enquire"] },
+        { left: "start", right: "commence", choices: ["appear", "commence", "cease", "obtain", "enquire"] },
+        { left: "stop", right: "cease", choices: ["appear", "commence", "cease", "obtain", "enquire"] },
+        { left: "get", right: "obtain", choices: ["appear", "commence", "cease", "obtain", "enquire"] },
+        { left: "ask", right: "enquire", choices: ["appear", "commence", "cease", "obtain", "enquire"] }
+      ],
+      exp: "seem -> appear; start -> commence; stop -> cease; get -> obtain; ask -> enquire."
+    },
+    {
+      type: "match",
+      q: "2. Match the informal adjectives with their formal French/Latin equivalents:",
+      pairs: [
+        { left: "friendly", right: "amiable", choices: ["amiable", "sufficient", "vacant", "immature", "transparent"] },
+        { left: "enough", right: "sufficient", choices: ["amiable", "sufficient", "vacant", "immature", "transparent"] },
+        { left: "empty", right: "vacant", choices: ["amiable", "sufficient", "vacant", "immature", "transparent"] },
+        { left: "childish", right: "immature", choices: ["amiable", "sufficient", "vacant", "immature", "transparent"] },
+        { left: "clear", right: "transparent", choices: ["amiable", "sufficient", "vacant", "immature", "transparent"] }
+      ],
+      exp: "friendly -> amiable; enough -> sufficient; empty -> vacant; childish -> immature; clear -> transparent."
+    },
+    {
+      type: "match",
+      q: "3. Match the informal nouns & adverbs with their formal equivalents:",
+      pairs: [
+        { left: "lack", right: "deficiency", choices: ["deficiency", "residence", "initially", "subsequently", "principally"] },
+        { left: "house", right: "residence", choices: ["deficiency", "residence", "initially", "subsequently", "principally"] },
+        { left: "at first", right: "initially", choices: ["deficiency", "residence", "initially", "subsequently", "principally"] },
+        { left: "next", right: "subsequently", choices: ["deficiency", "residence", "initially", "subsequently", "principally"] },
+        { left: "mainly", right: "principally", choices: ["deficiency", "residence", "initially", "subsequently", "principally"] }
+      ],
+      exp: "lack -> deficiency; house -> residence; at first -> initially; next -> subsequently; mainly -> principally."
+    },
+    {
+      type: "gap",
+      q: "4. Write the single formal verb for 'refuse': The committee decided to ______ the proposal.",
+      accepted: ["reject"],
+      exp: "Formal equivalent of 'refuse' is 'reject'."
+    },
+    {
+      type: "gap",
+      q: "5. Write the single formal verb for 'live': Over 60% of the participants ______ in urban areas.",
+      accepted: ["reside"],
+      exp: "Formal equivalent of 'live' is 'reside'."
+    },
+    {
+      type: "gap",
+      q: "6. Write the single formal adjective for 'cheap': Solar panels have become relatively ______ over the past decade.",
+      accepted: ["inexpensive"],
+      exp: "Formal equivalent of 'cheap' is 'inexpensive'."
+    },
+    {
+      type: "gap",
+      q: "7. Write the single formal adverb for 'in the end': After three trials, the researchers ______ isolated the compound.",
+      accepted: ["finally", "ultimately", "eventually"],
+      exp: "Formal equivalent of 'in the end' is 'finally' (or 'ultimately')."
+    }
+  ],
+
+  q3: [
+    {
+      type: "gap",
+      q: "1. Many software manufacturers in developed countries [put up with] &rarr; __________ widespread copyright violations.",
+      accepted: ["tolerate", "accept", "endure"],
+      exp: "'put up with' -> 'tolerate'."
+    },
+    {
+      type: "gap",
+      q: "2. Scientists are [looking into] &rarr; __________ innovative drug delivery systems.",
+      accepted: ["investigating", "examining", "researching", "studying", "exploring"],
+      exp: "'are looking into' -> 'investigating' (keep the -ing continuous form)."
+    },
+    {
+      type: "gap",
+      q: "3. The purpose of this paper is to [figure out] &rarr; __________ what is lacking in our current understanding of corrosion.",
+      accepted: ["determine", "establish", "identify", "ascertain", "investigate", "examine", "study"],
+      exp: "'figure out' -> 'determine' / 'establish' / 'identify' (also acceptable: 'ascertain', 'investigate', 'examine', 'study')."
+    },
+    {
+      type: "gap",
+      q: "4. Researchers have [come up with] &rarr; __________ plug-in hybrid vehicles (PHEV).",
+      accepted: ["developed", "created", "devised", "designed", "formulated", "invented"],
+      exp: "'have come up with' -> 'developed' (past participle)."
+    },
+    {
+      type: "gap",
+      q: "5. Rice and aquatic products [make up] &rarr; __________ a major part of the diet in the Mekong Delta.",
+      accepted: ["constitute", "comprise", "form"],
+      exp: "'make up' -> 'constitute' (or 'comprise')."
+    },
+    {
+      type: "gap",
+      q: "6. Touch-screen voting systems could [get rid of] &rarr; __________ many problems associated with paper ballots.",
+      accepted: ["eliminate", "remove", "eradicate"],
+      exp: "'get rid of' -> 'eliminate'."
+    },
+    {
+      type: "gap",
+      q: "7. Worldwide consumption of pesticides has [gone up to] &rarr; __________ 2.6 million metric tons.",
+      accepted: ["reached", "attained"],
+      exp: "'has gone up to' -> 'reached'."
+    },
+    {
+      type: "gap",
+      q: "8. U.S. labor unions have been able to [keep up] &rarr; __________ their membership numbers.",
+      accepted: ["maintain", "sustain", "preserve", "retain"],
+      exp: "'keep up' -> 'maintain'."
+    },
+    {
+      type: "gap",
+      q: "9. The number of mature female green turtles has [gone down] &rarr; __________ from 1,280 to 145.",
+      accepted: ["decreased", "declined", "fallen", "dropped", "diminished"],
+      exp: "'has gone down' -> 'decreased' (or 'declined')."
+    },
+    {
+      type: "gap",
+      q: "10. Many funding agencies worldwide are [thinking about] &rarr; __________ ways to support new researchers.",
+      accepted: ["considering", "contemplating", "evaluating", "examining"],
+      exp: "'are thinking about' -> 'considering'."
+    },
+    {
+      type: "gap",
+      q: "11. AIDS researchers have [run into] &rarr; __________ a variety of unexpected problems.",
+      accepted: ["encountered", "experienced", "faced"],
+      exp: "'have run into' -> 'encountered' (or 'experienced')."
+    },
+    {
+      type: "gap",
+      q: "12. Recent studies on car scrapping have [brought up] &rarr; __________ the important question of CO2 emissions.",
+      accepted: ["raised", "introduced", "highlighted"],
+      exp: "'have brought up' -> 'raised'."
+    },
+    {
+      type: "gap",
+      q: "13. House prices have a tendency to [go up and down] &rarr; __________.",
+      accepted: ["fluctuate", "vary", "oscillate"],
+      exp: "'go up and down' -> 'fluctuate'."
+    },
+    {
+      type: "gap",
+      q: "14. A potential solution was [put forward] &rarr; __________ two years ago.",
+      accepted: ["proposed", "suggested", "advanced"],
+      exp: "'was put forward' -> 'proposed'."
+    },
+    {
+      type: "gap",
+      q: "15. The meeting was [put off] &rarr; __________ until December.",
+      accepted: ["postponed", "delayed", "deferred"],
+      exp: "'was put off' -> 'postponed'."
+    },
+    {
+      type: "gap",
+      q: "16. A primary education system was [set up] &rarr; __________ throughout Ireland in 1831.",
+      accepted: ["established", "founded", "instituted", "created"],
+      exp: "'was set up' -> 'established'."
+    },
+    {
+      type: "gap",
+      q: "17. Those who [turned down] &rarr; __________ baptism were expelled from the city.",
+      accepted: ["rejected", "refused", "declined"],
+      exp: "'turned down' -> 'rejected' (or 'refused')."
+    }
+  ],
+
+  q4: [
+    {
+      type: "mc",
+      q: "1. Choose the more appropriate academic word: 'The government has made __________ progress in solving the problem.'",
+      options: ["great", "considerable"],
+      answer: 1,
+      exp: "'considerable' is more formal and objective than 'great'."
+    },
+    {
+      type: "mc",
+      q: "2. Choose the more appropriate academic words: 'The results of __________ tests have been __________.'",
+      options: ["lots of / pretty good", "numerous / encouraging"],
+      answer: 1,
+      exp: "'numerous' replaces 'lots of', and 'encouraging' replaces 'pretty good'."
+    },
+    {
+      type: "mc",
+      q: "3. Choose the more appropriate academic phrase: 'Some suggestions __________ the study will be presented.'",
+      options: ["springing up from", "arising from"],
+      answer: 1,
+      exp: "'arising from' is the formal equivalent of the phrasal verb 'springing up from'."
+    },
+    {
+      type: "mc",
+      q: "4. How should contractions be handled in this sentence: 'His response was, \"A job's a job; if it doesn't pay enough, it's a lousy job.\"'",
+      options: [
+        "Change to: 'A job is a job; if it does not pay enough, it is a lousy job.'",
+        "Make NO changes, because the contractions are inside a direct quotation.",
+        "Remove the quotation marks and rewrite in passive voice."
+      ],
+      answer: 1,
+      exp: "Rule: Do not use contractions UNLESS you are quoting someone directly!"
+    },
+    {
+      type: "gap",
+      q: "5. Expand the contraction in full: 'Our questionnaire shows that teachers [aren't] &rarr; __________ paid what they are worth.'",
+      accepted: ["are not"],
+      exp: "'aren't' -> 'are not'."
+    },
+    {
+      type: "gap",
+      q: "6. Expand the contraction in full: '[He'd] &rarr; __________ rather announce the findings at the conference.'",
+      accepted: ["he would"],
+      exp: "Followed by 'rather', 'He'd' stands for 'He would'."
+    },
+    {
+      type: "mc",
+      q: "7. Which revision best removes 'you' from: 'You can apply the same theory of learning to small children.'?",
+      options: [
+        "One can apply the same theory of learning to kids.",
+        "The same theory of learning can be applied to small children.",
+        "We can apply the same theory of learning to small children."
+      ],
+      answer: 1,
+      exp: "Using the passive voice ('can be applied') removes personal pronouns completely."
+    },
+    {
+      type: "mc",
+      q: "8. Which statement uses appropriate academic caution (hedging) instead of an overgeneralisation?",
+      options: [
+        "Teleworking leads to isolation for all employees.",
+        "Teleworking will definitely cause isolation.",
+        "Evidence suggests that teleworking may contribute to feelings of isolation among some remote workers."
+      ],
+      answer: 2,
+      exp: "Hedging uses cautious verbs ('may'), qualifiers ('some'), and attribution ('Evidence suggests') rather than absolute claims."
+    }
+  ],
+
+  q5: [
+    {
+      type: "mc",
+      q: "1. Best academic rewrite of: 'What was the biggest thing that made Enron collapse?'",
+      options: [
+        "What was the main factor that caused Enron to collapse?",
+        "There were several major factors that led to the collapse of Enron.",
+        "The biggest factor making Enron collapse is clear."
+      ],
+      answer: 1,
+      exp: "Avoid direct questions ('What was...?') and vague words ('biggest thing'); use a declarative statement with 'major factors'."
+    },
+    {
+      type: "mc",
+      q: "2. Best academic rewrite of: 'Unfortunately, I think there’s a good chance of inflation increasing.'",
+      options: [
+        "Sadly, I believe inflation is likely to rise.",
+        "It is probable that the rate of inflation will increase.",
+        "Unfortunately, there is a high chance of inflation going up."
+      ],
+      answer: 1,
+      exp: "Removes attitude adverbs ('Unfortunately'), personal pronouns ('I think'), and contractions ('there's')."
+    },
+    {
+      type: "mc",
+      q: "3. Best academic rewrite of: 'Lots of people think that the economy is getting worse.'",
+      options: [
+        "It is widely believed that the economic situation is deteriorating.",
+        "Many people think the economy is getting bad.",
+        "A lot of economists believe the economy is going down."
+      ],
+      answer: 0,
+      exp: "Replaces 'Lots of people think' with an impersonal passive ('It is widely believed') and 'getting worse' with 'deteriorating'."
+    },
+    {
+      type: "mc",
+      q: "4. Best academic rewrite of: 'They sacked the boss for cooking the books.'",
+      options: [
+        "They fired the manager for falsifying accounts.",
+        "The manager was dismissed for falsifying the company accounts.",
+        "The boss was dismissed for cooking the books."
+      ],
+      answer: 1,
+      exp: "Replaces slang/idioms ('sacked', 'boss', 'cooking the books') with formal vocabulary ('dismissed', 'manager', 'falsifying accounts')."
+    },
+    {
+      type: "mc",
+      q: "5. Best academic rewrite of: 'These days lots of people don’t have jobs.'",
+      options: [
+        "Currently, a significant number of people are unemployed.",
+        "Nowadays, lots of people do not have jobs.",
+        "These days many people are jobless."
+      ],
+      answer: 0,
+      exp: "Replaces 'These days' with 'Currently', 'lots of' with 'a significant number of', and 'don't have jobs' with 'are unemployed'."
+    },
+    {
+      type: "mc",
+      q: "6. Best academic rewrite of (BCU Ex. 9): 'The positive feedback made up for the problems we came across during the trials.'",
+      options: [
+        "The positive feedback compensated for the difficulties experienced during the trials.",
+        "The positive feedback made up for the issues we ran into during testing.",
+        "Good feedback compensated for problems we encountered in the trials."
+      ],
+      answer: 0,
+      exp: "Replaces phrasal verbs ('made up for' -> 'compensated for', 'came across' -> 'experienced') and removes personal 'we'."
+    },
+    {
+      type: "mc",
+      q: "7. Best academic rewrite of (BCU Ex. 9): 'We found example after example of autonomous systems in lots of countries.'",
+      options: [
+        "We discovered many examples of autonomous systems in lots of countries.",
+        "Numerous examples of autonomous systems were identified across multiple countries.",
+        "Example after example of autonomous systems was found in several countries."
+      ],
+      answer: 1,
+      exp: "Replaces informal repetition ('example after example'), 'lots of', and personal 'We' with an impersonal passive construction."
+    },
+    {
+      type: "match",
+      q: "8. Degree of Formality: Match each excerpt with its formality level (1 = Most Formal, 4 = Most Informal):",
+      pairs: [
+        {
+          left: "Text C: 'In many radiotherapy centres where planning for external beam treatments is performed by radiation therapists...'",
+          right: "1 (Most Formal — Specialized Scientific)",
+          choices: [
+            "1 (Most Formal — Specialized Scientific)",
+            "2 (Formal — Academic Policy/Essay)",
+            "3 (Semi-Formal — Academic Advice using 'you')",
+            "4 (Most Informal — Emotional/Contractions/Questions)"
+          ]
+        },
+        {
+          left: "Text E: 'A major challenge in the national water plan is to determine the trade-offs between the costs of action...'",
+          right: "2 (Formal — Academic Policy/Essay)",
+          choices: [
+            "1 (Most Formal — Specialized Scientific)",
+            "2 (Formal — Academic Policy/Essay)",
+            "3 (Semi-Formal — Academic Advice using 'you')",
+            "4 (Most Informal — Emotional/Contractions/Questions)"
+          ]
+        },
+        {
+          left: "Text A: 'Why write essays? ... At the university, however, you are required to do much of your thinking through writing.'",
+          right: "3 (Semi-Formal — Academic Advice using 'you')",
+          choices: [
+            "1 (Most Formal — Specialized Scientific)",
+            "2 (Formal — Academic Policy/Essay)",
+            "3 (Semi-Formal — Academic Advice using 'you')",
+            "4 (Most Informal — Emotional/Contractions/Questions)"
+          ]
+        },
+        {
+          left: "Text D: 'It's a real shame that something as simple as a diet was not taken account of... How would we feel...?'",
+          right: "4 (Most Informal — Emotional/Contractions/Questions)",
+          choices: [
+            "1 (Most Formal — Specialized Scientific)",
+            "2 (Formal — Academic Policy/Essay)",
+            "3 (Semi-Formal — Academic Advice using 'you')",
+            "4 (Most Informal — Emotional/Contractions/Questions)"
+          ]
+        }
+      ],
+      exp: "Text C uses impersonal passive & technical precision (1); Text E uses formal nominalization (2); Text A uses a rhetorical question & 'you' (3); Text D uses contractions ('It's'), emotive language ('real shame'), and 'we' (4)."
+    }
+  ]
+};
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const targetId = this.getAttribute('data-tab');
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(targetId).classList.add('active');
+    this.classList.add('active');
+  });
+});
+
+function toggleWordBank() {
+  const wb = document.getElementById('q3-wordbank');
+  wb.style.display = (wb.style.display === 'block') ? 'none' : 'block';
+}
+
+function renderModule(modKey) {
+  const container = document.getElementById(modKey + '-body');
+  container.innerHTML = '';
+  const badges = {
+    tf: "True / False",
+    multi: "Choose All That Apply",
+    match: "Matching",
+    gap: "Write Missing Word",
+    mc: "Multiple Choice"
+  };
+
+  quizBank[modKey].forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'q-block';
+
+    const badge = document.createElement('span');
+    badge.className = 'q-type-badge';
+    badge.textContent = badges[item.type];
+    div.appendChild(badge);
+
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.innerHTML = item.q;
+    div.appendChild(title);
+
+    if (item.type === 'tf' || item.type === 'mc') {
+      item.options.forEach((opt, oIdx) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'opt-label';
+        const inp = document.createElement('input');
+        inp.type = 'radio';
+        inp.name = modKey + '_q' + idx;
+        inp.value = oIdx;
+        lbl.appendChild(inp);
+        lbl.appendChild(document.createTextNode(' ' + opt));
+        div.appendChild(lbl);
+      });
+    } else if (item.type === 'multi') {
+      item.options.forEach((opt, oIdx) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'opt-label';
+        const inp = document.createElement('input');
+        inp.type = 'checkbox';
+        inp.name = modKey + '_q' + idx;
+        inp.value = oIdx;
+        lbl.appendChild(inp);
+        lbl.appendChild(document.createTextNode(' ' + opt));
+        div.appendChild(lbl);
+      });
+    } else if (item.type === 'gap') {
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'gap-input';
+      inp.id = modKey + '_gap_' + idx;
+      inp.placeholder = 'Type formal word...';
+      inp.autocomplete = 'off';
+      div.appendChild(inp);
+    } else if (item.type === 'match') {
+      item.pairs.forEach((pair, pIdx) => {
+        const row = document.createElement('div');
+        row.className = 'match-row';
+        const span = document.createElement('span');
+        span.innerHTML = '<strong>' + pair.left + '</strong>';
+        const sel = document.createElement('select');
+        sel.id = modKey + '_m_' + idx + '_' + pIdx;
+
+        const defOpt = document.createElement('option');
+        defOpt.value = '';
+        defOpt.textContent = '-- Select match --';
+        sel.appendChild(defOpt);
+
+        pair.choices.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          sel.appendChild(opt);
+        });
+
+        row.appendChild(span);
+        row.appendChild(sel);
+        div.appendChild(row);
+      });
+    }
+
+    const fb = document.createElement('div');
+    fb.id = modKey + '_fb_' + idx;
+    fb.className = 'feedback';
+    div.appendChild(fb);
+
+    container.appendChild(div);
+  });
+}
+
+function gradeModule(modKey) {
+  const list = quizBank[modKey];
+  let score = 0;
+
+  list.forEach((item, idx) => {
+    const fb = document.getElementById(modKey + '_fb_' + idx);
+    let isCorrect = false;
+    let correctText = "";
+
+    if (item.type === 'tf' || item.type === 'mc') {
+      const sel = document.querySelector('input[name="' + modKey + '_q' + idx + '"]:checked');
+      correctText = item.options[item.answer];
+      if (sel && parseInt(sel.value, 10) === item.answer) isCorrect = true;
+    } else if (item.type === 'multi') {
+      const checked = Array.from(document.querySelectorAll('input[name="' + modKey + '_q' + idx + '"]:checked')).map(el => parseInt(el.value, 10));
+      correctText = item.answers.map(i => item.options[i]).join(", ");
+      if (checked.length === item.answers.length && item.answers.every(val => checked.includes(val))) {
+        isCorrect = true;
+      }
+    } else if (item.type === 'gap') {
+      const userVal = document.getElementById(modKey + '_gap_' + idx).value.trim().toLowerCase().replace(/[.,!?]/g, "");
+      correctText = item.accepted.join(" / ");
+      if (item.accepted.includes(userVal)) isCorrect = true;
+    } else if (item.type === 'match') {
+      let allRight = true;
+      item.pairs.forEach((pair, pIdx) => {
+        const val = document.getElementById(modKey + '_m_' + idx + '_' + pIdx).value;
+        if (val !== pair.right) allRight = false;
+      });
+      isCorrect = allRight;
+      correctText = item.pairs.map(p => p.left + ' -> ' + p.right).join("; ");
+    }
+
+    if (isCorrect) {
+      score++;
+      fb.className = 'feedback correct';
+      fb.innerHTML = 'Correct! <em>' + item.exp + '</em>';
+    } else {
+      fb.className = 'feedback incorrect';
+      fb.innerHTML = 'Incorrect. <strong>Expected:</strong> ' + correctText + '<br><em>' + item.exp + '</em>';
+    }
+  });
+
+  const name = document.getElementById('studentName').value.trim() || 'Student';
+  const grp = document.getElementById('studentGroup').value;
+  const pct = Math.round((score / list.length) * 100);
+  const summary = name + ' (' + grp + ') - ' + modKey.toUpperCase() + ': ' + score + '/' + list.length + ' (' + pct + '%)';
+  const box = document.getElementById(modKey + '-score');
+  box.style.display = 'block';
+  box.innerHTML = '<div>Result: ' + summary + '</div><button type="button" class="btn btn-gray" id="' + modKey + '-copy-btn" style="margin-left:0; margin-top:0.6rem;">Copy Result to Send to Teacher</button>';
+
+  document.getElementById(modKey + '-copy-btn').onclick = function() {
+    copyText(summary);
+  };
+}
+
+function resetModule(modKey) {
+  renderModule(modKey);
+  document.getElementById(modKey + '-score').style.display = 'none';
+}
+
+function copyText(txt) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => {
+      alert("Copied to clipboard! Paste this message into your class chat:\\n\\n" + txt);
+    });
+  } else {
+    prompt("Copy this result to send to your teacher:", txt);
+  }
+}
+
+['q1', 'q2', 'q3', 'q4', 'q5'].forEach(renderModule);
+</script>
+<script>
+const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwKOhjr7v4qenvmk3IDTiwgtkd8GLjBWV3UdsY-3wj2ncxmne1sH4XMNoM8HCLLS2o_/exec";
+
+// Automatically sends the score whenever a student clicks any "Check / Submit" or "Copy Result" button
+document.addEventListener("click", function(e) {
+  const btnText = (e.target.innerText || "").toLowerCase();
+  if (e.target.tagName === "BUTTON" && (btnText.includes("check") || btnText.includes("grade") || btnText.includes("submit") || btnText.includes("copy result"))) {
+    setTimeout(function() {
+      const name = document.getElementById("studentName")?.value.trim() || "Anonymous";
+      const group = document.getElementById("studentGroup")?.value || "No Group";
+      const activeTab = document.querySelector(".tab-btn.active")?.innerText || "Quiz";
+      const scoreBox = document.querySelector(".tab-content.active .score-box");
+      const scoreText = scoreBox && scoreBox.innerText ? scoreBox.innerText.trim() : btnText;
+
+      fetch(GOOGLE_SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify({
+          student: name + " (" + group + ") - " + activeTab,
+          score: scoreText
+        })
+      });
+    }, 300);
+  }
+});
+</script>
+
+</body>
+</html>
+"""
+
+with open("generated/index-v2.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Generated generated/index-v2.html successfully. Size:", os.path.getsize("generated/index-v2.html"))
+Используйте код с осторожностью.
